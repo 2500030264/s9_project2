@@ -1,0 +1,206 @@
+/* Global reset and base styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  background-color: #0f172a;
+  color: #e5e7eb;
+}
+
+/* App wrapper */
+#root {
+  max-width: 1280px; /* nice readable width on large screens [web:1] */
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Layout helpers */
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo styles */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter, transform;
+  transition: filter 300ms ease, transform 300ms ease;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+  transform: translateY(-4px) scale(1.03);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Spin animation */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Respect user motion preferences [web:11] */
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* Card component */
+.card {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at top, #1f2937, #020617);
+  box-shadow:
+    0 20px 40px rgba(15, 23, 42, 0.8),
+    0 0 0 1px rgba(148, 163, 184, 0.15);
+  max-width: 480px;
+  width: 100%;
+  text-align: left;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 28px 60px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(129, 140, 248, 0.4); /* subtle hover effect [web:9] */
+  background: radial-gradient(circle at top, #111827, #020617);
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f9fafb;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 3vw + 1rem, 3rem);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+/* Helper text */
+.read-the-docs {
+  margin-top: 1rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+/* Primary button */
+button,
+.btn-primary {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.4em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: linear-gradient(135deg, #4f46e5, #22c55e);
+  color: #f9fafb;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+button:hover,
+.btn-primary:hover {
+  box-shadow: 0 18px 30px rgba(79, 70, 229, 0.45);
+  transform: translateY(-2px);
+}
+
+button:active,
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.5);
+}
+
+button:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 3px;
+}
+
+/* Secondary button */
+.btn-secondary {
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  padding: 0.55em 1.3em;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  background: transparent;
+  color: #e5e7eb;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(31, 41, 55, 0.9);
+  border-color: #6b7280;
+}
+
+/* Stack buttons nicely */
+.button-row {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Responsive tweaks for small screens [web:8] */
+@media (max-width: 640px) {
+  #root {
+    padding: 1.5rem 1rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .logo {
+    height: 4.5em;
+    padding: 1em;
+  }
+}
